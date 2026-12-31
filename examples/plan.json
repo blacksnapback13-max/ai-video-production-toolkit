@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "fps": "24",
+  "cuts": [
+    {"start": 12, "end": 60, "text": "Start with the wide shot."},
+    {"start": 84, "end": 120, "text": "Cut on movement."},
+    {"start": 144, "end": 204, "text": "Hold the last frame a little longer."}
+  ]
+}

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>839 Studio · Edit review</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182129;--muted:#56636a;--paper:#faf9f5;--line:#d9dbd6;--gold:#f5bb56}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,main,footer{max-width:1160px;margin:auto;padding:0 4%}
+header,.heading,.meta,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding-block:22px;border-bottom:1px solid var(--line)}
+.brand{font-weight:670;letter-spacing:-.05em;font-size:22px;display:flex;align-items:center;gap:12px}
+mark{background:var(--ink);color:var(--gold);padding:3px 9px;letter-spacing:-.05em;border-radius:6px}
+.mono,small,footer{font:12px/1.45 ui-monospace,"SF Mono",monospace;color:var(--muted)}
+small{text-transform:uppercase;letter-spacing:.1em}
+h1{font-size:clamp(38px,4vw,54px);font-weight:580;letter-spacing:-.058em;line-height:1.1;margin:0 0 7px}
+h2{font-size:20px;letter-spacing:-.035em;font-weight:620;margin:0}
+p{color:var(--muted);margin:6px 0 0;font-size:14px}
+.heading{margin:36px 0 32px}
+button,a{color:inherit;font:inherit;font-weight:550;cursor:pointer}
+button{border:1px solid var(--line);padding:9px 14px;background:transparent;border-radius:7px;font-size:14px}
+button:hover{background:#eeeae2}
+button:disabled{opacity:.38;cursor:default}
+#save{background:var(--ink);color:white;padding:14px 20px;border:none}
+#save:hover{background:#3c4951}
+:focus-visible{outline:3px solid #976000;outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(204px,25%);gap:5%}
+.track{display:flex;gap:4px;height:60px;margin:20px 0 9px}
+.track span{background:#f5bb56;color:#362008;display:flex;align-items:center;overflow:hidden;border-radius:4px;min-width:0}
+.track span:nth-child(3n+2){background:#f0d7af}
+.track span:nth-child(3n+3){background:#a9c5bd;color:#192928}
+.track b{padding-left:10px;font-size:13px}
+.ticks{margin-bottom:33px}
+.row{display:grid;grid-template-columns:24px 108px minmax(0,1fr) auto;gap:13px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0}
+#rows{border-top:1px solid var(--line);margin-top:16px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--ink);margin:0;cursor:pointer}
+input[type=text]{font:inherit;min-width:0;width:100%;color:var(--ink);padding:8px 5px;border:1px solid transparent;border-radius:4px;background:transparent;text-overflow:ellipsis}
+input[type=text]:hover,input[type=text]:focus{border-color:var(--line);background:white}
+.row:has(:not(:checked)[type=checkbox]) input[type=text]{text-decoration:line-through;color:var(--muted)}
+.swap{display:flex;gap:5px}.swap button{padding:6px 10px;font-size:16px}
+aside{background:#17212a;border-radius:14px;padding:14px;color:white;align-self:start;min-width:0}
+aside .meta{padding:1px 3px 12px}aside small{color:#f5bb56}
+video{background:#111b25;width:100%;aspect-ratio:9/16;display:block;border-radius:6px}
+aside p{color:#cfd7dc;font-size:12px}
+aside a{font-size:13px;color:white}
+#links{padding-top:12px}
+#note{margin:18px 0;max-width:66ch}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-block:20px;justify-content:flex-start;gap:20px}
+footer span:before{content:'●';color:#28725a;margin-right:6px}
+footer span.off:before{color:#9f6a16}
+[hidden]{display:none!important}
+@media(max-width:790px){.layout{grid-template-columns:1fr;gap:24px}aside{max-width:300px;width:100%;margin:auto}.heading{margin:24px 0}.row{grid-template-columns:24px 1fr auto;gap:8px}input[type=text]{grid-column:1/-1;grid-row:2;font-size:16px;border-color:var(--line)}.track{height:44px}.ticks{margin-bottom:20px}}
+</style>
+<header><div class="brand"><mark>839</mark> AI Dashboard</div><small>Local workspace</small></header>
+<main>
+<div class="heading">
+<div><h1>Review your cuts</h1><div class="mono" id="source"></div></div>
+<div class="flex"><button id="reset">Reset</button><button id="save">Save plan ↓</button></div>
+</div>
+<div class="layout">
+<section>
+<div class="meta"><h2>Sequence</h2><span class="mono" aria-live="polite" id="stats"></span></div>
+<div class="track" aria-hidden="true" id="track"></div>
+<div class="meta mono ticks"><span>0.00 s</span><span id="duration"></span></div>
+<div class="meta"><h2>Source frames</h2><small>End excluded</small></div>
+<div id="rows"></div>
+<p id="note" role="status"></p>
+</section>
+<aside>
+<div class="meta"><small id="monitor">Rendered preview</small><span class="mono" style="color:white">9:16</span></div>
+<video controls playsinline preload="auto" aria-label="Rendered reel"></video>
+<div id="links" class="flex"><a href="timeline.fcpxml" download>FCPXML ↓</a><a href="reel.mp4" download>MP4 ↓</a><a id="srt" href="reel.srt" download>SRT ↓</a></div>
+<p id="hint"></p>
+</aside>
+</div>
+</main>
+<footer id="tools">Detected at build time</footer>
+<script>
+const data = __PAYLOAD__;
+const $ = id => document.getElementById(id);
+const element = (tag, text) => {const node = document.createElement(tag); node.textContent = text; return node};
+const seconds = n => (n/data.fps).toFixed(2)+' s';
+const video = document.querySelector('video');
+if(data.preview) video.src = 'reel.mp4';
+else {
+  video.hidden = $('links').hidden = true;
+  $('monitor').textContent = 'Plan only';
+}
+$('srt').hidden = !data.plan.cuts.some(c=>c.text.trim());
+$('source').textContent = [data.width+' × '+data.height, data.plan.fps+' fps', data.frames+' source frames'].join('  ·  ');
+for (const [tool, ok] of Object.entries(data.tools)){
+  const label = element('span', tool+(ok?'':' missing')+(tool==='whisper-cli'?' (optional)':''));
+  if(!ok)label.className='off';
+  $('tools').append(label);
+}
+let rows;
+const selection = () => rows.filter(r=>r.keep).map(r=>r.cut);
+function update(){
+  const cuts=selection();
+  const frames=cuts.reduce((n,c)=>n+c.end-c.start,0);
+  $('stats').textContent=cuts.length+(cuts.length===1?' cut':' cuts')+'  ·  '+frames+' frames';
+  $('duration').textContent=seconds(frames);
+  $('track').replaceChildren();
+  for(const row of rows.filter(r=>r.keep)){
+    const part=element('span','');
+    part.style.flex=(row.cut.end-row.cut.start)+' 1 0';
+    part.append(element('b',String(row.id).padStart(2,'0')));
+    $('track').append(part);
+  }
+  const changed=JSON.stringify(cuts)!==JSON.stringify(data.plan.cuts);
+  $('save').disabled=!cuts.length;
+  $('note').textContent=!cuts.length?'Select at least one cut.':changed?
+    'Save the revised plan and run build in a fresh folder. Existing exports stay unchanged.':
+    'Select the cuts to keep, edit captions or use the arrows to change the order. Save the plan before closing.';
+  $('hint').textContent=data.preview?'Preview and files reflect the original render.':'Run build with your saved plan to render the sequence.';
+}
+function draw(){
+  $('rows').replaceChildren();
+  rows.forEach((row,i)=>{
+    const line=element('div','');line.className='row';
+    const check=element('input','');check.type='checkbox';check.checked=row.keep;
+    check.setAttribute('aria-label','Keep cut '+row.id);
+    check.onchange=()=>{row.keep=check.checked;update()};
+    const time=element('span',row.cut.start+' → '+row.cut.end);time.className='mono';
+    const caption=element('input','');caption.type='text';caption.maxLength=500;caption.value=row.cut.text;
+    caption.placeholder='Add a caption';caption.setAttribute('aria-label','Caption for cut '+row.id);
+    caption.oninput=()=>{row.cut.text=caption.value;update()};
+    const swap=element('div','');swap.className='swap';
+    for(const dir of [-1,1]){
+      const button=element('button',dir<0?'↑':'↓');
+      button.setAttribute('aria-label','Move cut '+row.id+(dir<0?' earlier':' later'));
+      button.disabled=!rows[i+dir];
+      button.onclick=()=>{
+        [rows[i],rows[i+dir]]=[rows[i+dir],rows[i]];
+        draw();$('rows').children[i+dir].querySelector('input').focus();
+      };
+      swap.append(button);
+    }
+    line.append(check,time,caption,swap);$('rows').append(line);
+  });
+  update();
+}
+function reset(){rows=data.plan.cuts.map((c,i)=>({id:i+1,keep:true,cut:{...c}}));draw()}
+$('reset').onclick=reset;
+$('save').onclick=()=>{
+  const a=element('a','');
+  const json=JSON.stringify({...data.plan,cuts:selection()},null,2);
+  a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  a.download='reviewed.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+reset();
+</script>
+</html>

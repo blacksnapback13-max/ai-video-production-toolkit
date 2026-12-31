@@ -30,3 +30,5 @@ transcript.json
 node_modules/
 
 !examples/source.srt
+plan-*.json
+reviewed*.json

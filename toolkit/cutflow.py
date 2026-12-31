@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
-from .core import Cut, Media
+from .core import Cut, Media, validate
 
 
 def _origin(timecode: str, fps: Fraction) -> int:
@@ -34,6 +34,7 @@ def _origin(timecode: str, fps: Fraction) -> int:
 
 def fcpxml(source: Path, media: Media, cuts: list[Cut]) -> bytes:
     """Link local media and assemble validated half-open cuts in the supplied order."""
+    validate(cuts, media)
     if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]", source.name):
         raise ValueError("The filename contains characters that XML cannot represent")
     fps = Fraction(media.fps)

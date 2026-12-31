@@ -10,7 +10,11 @@ Turn a transcript into an editable Final Cut Pro timeline, a vertical MP4 and ti
 
 Run everything locally. Start with an existing SRT file, mark frames by hand or transcribe speech with an optional local Whisper model. No account, API key or media upload is required.
 
-## Try it with synthetic footage
+**[Try the six-second edit in your browser →](https://blacksnapback13-max.github.io/ai-video-production-toolkit/)** Uncheck shot 02. The last caption moves to 2.00 seconds and the sequence shrinks from 144 to **108 frames**. Download the updated plan or SRT. The sample runs without installing software or uploading a file.
+
+[Build the revised video locally](documentation/first-run.md) · [Tell us where you got stuck](https://github.com/blacksnapback13-max/ai-video-production-toolkit/issues/new?template=first-run.yml)
+
+## Run the full demo locally
 
 Use Python 3.10+ and FFmpeg with FFprobe and libx264. See [installation](INSTALLATION.md) for prerequisites. Run from the repository root.
 
@@ -39,7 +43,7 @@ Expect **108 frames, or 4.5 seconds**. [Watch the review controls](assets/review
 | [839 CutFlow](toolkit/cutflow.py) | Create a linked 1080 × 1920 FCPXML 1.13 project with rational frame times and source timecode. | `cutflow` |
 | [839 Reels Engine](toolkit/reels.py) | Render a center-cropped 540 × 960 H.264 MP4, preserve optional audio and retime an SRT sidecar. | `reels` |
 
-Use `build` for all three. The [command guide](documentation/usage.md) covers source captions, local transcription and independent exports. The [plan format](documentation/development.md) is the integration point for other editors and agents.
+Use `build` for all three. To check a plan without media or FFmpeg, run [`validate`](documentation/development.md) with the source frame rate and length. The [command guide](documentation/usage.md) covers source captions, local transcription and independent exports. The [plan format](documentation/development.md) is the integration point for other editors and agents.
 
 ## Why the shared clock matters
 

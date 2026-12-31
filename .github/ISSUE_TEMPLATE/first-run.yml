@@ -1,0 +1,35 @@
+name: First-run feedback
+description: Tell us where you got stuck or what helped you finish your first edit.
+title: "[First run] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe your own experience with the [sample edit](https://blacksnapback13-max.github.io/ai-video-production-toolkit/). A sentence is enough.
+        This issue will be public. Keep private paths, names, dialogue, recordings, XML files, logs and credentials out of it.
+        Report security concerns [privately](https://github.com/blacksnapback13-max/ai-video-production-toolkit/security/policy).
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step are you commenting on?
+      options:
+        - Opening the browser demo
+        - Changing the edit or downloading the plan
+        - Installing the local tools
+        - Building the reel and captions
+        - Importing the timeline into Final Cut Pro
+        - Another step
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What happened?
+      description: Say what you tried, what you saw and what would make the next edit easier. Please use text only.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Which tools did you use?
+      description: Optional. Include the relevant browser, operating system or editor version.

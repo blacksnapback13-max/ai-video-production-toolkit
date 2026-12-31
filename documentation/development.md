@@ -55,3 +55,15 @@ The [core](../toolkit/core.py) handles media metadata and plan checks. [Transcri
 Run `python3 -m unittest discover -v` and `python3 scripts/check_docs.py`. Include a test at a fractional frame rate for timing changes. For browser changes, generate a demo, reorder a row, change its caption and disable a row. Download the plan and rebuild. Check a narrow screen and keyboard navigation.
 
 A useful timing fixture gives every frame a distinct luma value. The [decoder test](../tests/test_reels.py) reads the rendered pixels, so a correct duration cannot hide a one-frame seek error. To check an editor import, record the Final Cut Pro version, source timecode, first and last frames per cut and any relink prompts in a synthetic reproduction.
+
+## Check the browser demo
+
+If you have Chrome, Node.js and the optional [Playwright](https://github.com/microsoft/playwright) package available to Node, run `node scripts/check_demo.cjs`. The script opens the local page with networking disabled, compares its download to the [sample](../examples/plan.json), verifies the 108-frame edit and checks caption changes, reordering and reset. The Python toolkit does not depend on Node.
+
+The preview uses the original 144 frames in a 12 × 12 WebP sheet. To rebuild it in a fresh checkout with FFmpeg and cwebp, use a new demo folder and compare the output before replacing `docs/frames.webp`.
+
+```sh
+python3 -m toolkit demo demo
+ffmpeg -n -i demo/reel.mp4 -vf "scale=189:336:flags=lanczos,tile=12x12" -frames:v 1 -update 1 demo/tiles.png
+cwebp -m 5 -q 95 demo/tiles.png -o demo/frames.webp
+```

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Cut a reel in your browser · 839 Studio</title>
+<meta name="description" content="Drop a shot, change the order and see captions follow. Try the 839 Studio open-source video toolkit with sample footage. No uploads or sign-in.">
+<meta property="og:title" content="Six seconds, three cuts · 839 Studio">
+<meta property="og:description" content="Remove the middle shot and see the last caption move. Download an edit plan and SRT.">
+<meta property="og:image" content="https://blacksnapback13-max.github.io/ai-video-production-toolkit/preview.png">
+<meta property="og:url" content="https://blacksnapback13-max.github.io/ai-video-production-toolkit/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><strong>839</strong> Studio</div>
+<nav><a target="_blank" rel="noopener noreferrer" href="https://github.com/blacksnapback13-max/ai-video-production-toolkit/blob/main/documentation/first-run.md">Quick start</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/blacksnapback13-max/ai-video-production-toolkit">GitHub ↗</a></nav></header>
+<main>
+<section class="heading"><div><h1>Six seconds, three cuts.</h1>
+<p>Uncheck the middle shot. Watch the last caption move with the cut.</p></div>
+<small>Interactive demo · 24 fps</small></section>
+<noscript>Enable JavaScript to edit the sample, or follow the Quick start link for the local Python workflow.</noscript>
+<div class="desk">
+<div class="monitor">
+<div class="screen">
+<canvas width="189" height="336" id="frame" role="img" aria-label="A synthetic sunset over moving mountain ridges"></canvas>
+<span id="badge">01</span><div id="caption"></div>
+</div>
+<div class="transport"><button id="play" aria-label="Play preview" disabled>▶</button>
+<input type="range" id="scrub" min="0" max="143" value="0" aria-label="Preview frame">
+<span id="clock">0.00 s</span></div>
+<div id="notice" role="status">Loading sample footage…</div>
+</div>
+<div class="editor">
+<div class="pair"><h2>Sequence</h2><div aria-live="polite" class="metrics"><span id="count">144 frames</span><strong id="total">6.00 s</strong></div></div>
+<div id="track" aria-label="Jump to a cut"></div>
+<div class="pair sub"><span>0.00 s</span><span id="end">6.00 s</span></div>
+<div class="pair"><h2>Shots &amp; captions</h2><button id="reset">Reset</button></div>
+<div id="rows"></div>
+<p id="hint" role="status"></p>
+<div class="actions"><button id="save" class="primary">Download plan <span>JSON ↓</span></button><button id="srt">Captions <span>SRT ↓</span></button></div>
+<p class="privacy">Edits stay in this tab. Download your plan before leaving.</p>
+</div>
+</div>
+<section class="next"><div><h2>Get the video and timeline</h2>
+<p>Use the downloaded plan with the local Python toolkit to export an MP4, SRT and a linked Final Cut Pro timeline.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/blacksnapback13-max/ai-video-production-toolkit/blob/main/documentation/first-run.md#export-the-revised-edit-locally">Build the edit locally →</a></div>
+<div><h2>Did your captions stay in sync?</h2>
+<p>Tell us what worked or where you got stuck. Feedback is public and requires a GitHub account. Keep private footage, paths and transcripts out of it.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/blacksnapback13-max/ai-video-production-toolkit/issues/new?template=first-run.yml">Share first-run feedback ↗</a></div></section>
+</main>
+<footer><span>839 Studio · AI Video Production Toolkit</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/blacksnapback13-max/ai-video-production-toolkit/blob/main/LICENSE">MIT license</a></footer>
+</body>
+</html>

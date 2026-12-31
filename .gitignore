@@ -28,3 +28,5 @@ plan.json
 !examples/plan.json
 transcript.json
 node_modules/
+
+!examples/source.srt

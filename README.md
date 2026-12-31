@@ -47,6 +47,12 @@ A volunteer translating a talk can review the text before encoding. An editor ca
 
 The demo cuts start at source frames 12, 84 and 144. They land at output frames 0, 48 and 84. The [integration test](tests/test_workflow.py) checks the timeline, video and subtitle duration. The [render tests](tests/test_reels.py) decode a luminance ramp to verify the actual frame order at 30000/1001 fps.
 
+## Verification
+
+The [CI workflow](.github/workflows/test.yml) runs the suite on Linux and rebuilds the demo from its source SRT. It compares the plans, subtitle text and timeline XML byte for byte. [View the runs](https://github.com/blacksnapback13-max/ai-video-production-toolkit/actions/workflows/test.yml).
+
+On macOS with FFmpeg 8.1, the demo passed on Python 3.10, 3.11 and 3.14. A separate smoke test used whisper.cpp 1.8.4 and a local multilingual small model to transcribe two synthesized English sentences and build a 125-frame sequence. The Apple 1.13 DTD accepted the synthetic XML fixtures. In-app import remains unverified.
+
 ## Scope and privacy
 
 This early release handles a single constant-frame-rate source. The AI step is optional speech recognition. Editors choose the story and check the crop. Live editor control, multicam assembly, semantic highlight ranking and cloud hosting are outside this release. See [limits and troubleshooting](documentation/faq.md).

@@ -45,7 +45,10 @@ def _unique(pairs):
 
 
 def parse_plan(data: str, media: Media) -> list[Cut]:
-    doc = json.loads(data, object_pairs_hook=_unique)
+    try:
+        doc = json.loads(data, object_pairs_hook=_unique)
+    except RecursionError as exc:
+        raise ValueError("Too many levels in the plan.") from exc
     if (not isinstance(doc, dict) or set(doc) != {"version", "fps", "cuts"}
             or type(doc["version"]) is not int or doc["version"] != 1
             or not isinstance(doc["cuts"], list)):

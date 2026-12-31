@@ -12,7 +12,7 @@ Run everything locally. Start with an existing SRT file, mark frames by hand or 
 
 **[Try the six-second edit in your browser →](https://blacksnapback13-max.github.io/ai-video-production-toolkit/)** Uncheck shot 02. The last caption moves to 2.00 seconds and the sequence shrinks from 144 to **108 frames**. Download the updated plan or SRT. The sample runs without installing software or uploading a file.
 
-[Build the revised video locally](documentation/first-run.md) · [Tell us where you got stuck](https://github.com/blacksnapback13-max/ai-video-production-toolkit/issues/new?template=first-run.yml)
+[Watch the 14-second edit (MP4)](https://github.com/blacksnapback13-max/ai-video-production-toolkit/releases/download/v0.2.0/first-edit.mp4) · [Build the revised video locally](documentation/first-run.md) · [Tell us where you got stuck](https://github.com/blacksnapback13-max/ai-video-production-toolkit/issues/new?template=first-run.yml)
 
 ## Run the full demo locally
 

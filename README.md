@@ -14,6 +14,8 @@ Run everything locally. Start with an existing SRT file, mark frames by hand or 
 
 [Watch the 14-second edit (MP4)](https://github.com/blacksnapback13-max/ai-video-production-toolkit/releases/download/v0.2.0/first-edit.mp4) · [Build the revised video locally](documentation/first-run.md) · [Tell us where you got stuck](https://github.com/blacksnapback13-max/ai-video-production-toolkit/issues/new?template=first-run.yml)
 
+**[Trim your own SRT to a clip](https://blacksnapback13-max.github.io/ai-video-production-toolkit/trim-srt.html)** Open a numbered UTF-8 subtitle file or paste its text. Set two times and download captions for that range, starting the clip clock at zero. Everything runs in your tab. The tool accepts up to 1 MiB and 10,000 captions.
+
 ## Run the full demo locally
 
 Use Python 3.10+ and FFmpeg with FFprobe and libx264. See [installation](INSTALLATION.md) for prerequisites. Run from the repository root.

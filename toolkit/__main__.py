@@ -1,17 +1,23 @@
 """Run from a checkout with python3 -m toolkit."""
 import argparse
 from dataclasses import asdict
+from fractions import Fraction
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
+import sys
 
-from .core import parse_plan, plan_data, probe, validate
+from .core import Media, parse_plan, plan_data, probe, validate
 from .cutflow import fcpxml
 from .dashboard import dashboard, inventory
 from .reels import render, subtitles
 from .sample import sample
 from .transcript import from_srt, transcribe
+
+
+PLAN_LIMIT = 128 * 1024
 
 
 def read_text(path, limit):
@@ -29,8 +35,34 @@ def write_plan(path, cuts, media):
     path.write_text(json.dumps(plan_data(cuts, media), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def check_plan(args):
+    if not re.fullmatch(r"[1-9][0-9]{0,9}(?:/[1-9][0-9]{0,9})?", args.fps):
+        raise ValueError("--fps requires a positive integer or fraction, such as 30000/1001.")
+    fps = Fraction(args.fps)
+    if not 1 <= fps <= 120:
+        raise ValueError("--fps must be between 1 and 120.")
+    if not re.fullmatch(r"[1-9][0-9]{0,19}", args.frames):
+        raise ValueError("--frames requires a positive integer source frame count.")
+    # The shared parser uses only the source clock and frame count.
+    media = Media(width=0, height=0, fps=fps, frames=int(args.frames))
+    try:
+        cuts = parse_plan(read_text(args.plan, PLAN_LIMIT), media)
+    except (OSError, UnicodeError) as exc:
+        raise ValueError("Cannot read the plan. Supply a readable UTF-8 file.") from exc
+    frames = sum(c.end - c.start for c in cuts)
+    return {"valid": True, "fps": str(fps), "cuts": len(cuts),
+            "total_frames": frames, "duration": str(frames / fps)}
+
+
 def run(args):
     action = args.command
+    if action == "validate":
+        try:
+            print(json.dumps(check_plan(args)))
+        except ValueError as exc:
+            print(json.dumps({"valid": False, "error": str(exc)}), file=sys.stderr)
+            raise SystemExit(2) from None
+        return
     if action == "doctor":
         print(json.dumps(inventory(), indent=2))
         return
@@ -66,7 +98,7 @@ def run(args):
         return
     if args.command != "demo":
         plan = args.plan
-    cuts = parse_plan(read_text(plan, 128 * 1024), media)
+    cuts = parse_plan(read_text(plan, PLAN_LIMIT), media)
     if args.command != "demo":
         out.mkdir(mode=0o700, parents=True)
     write_plan(out / "plan.json", cuts, media)
@@ -86,6 +118,10 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description="839 Studio • AI Video Production Toolkit")
     commands = parser.add_subparsers(required=True, dest="command")
+    check = commands.add_parser("validate", help="Check a JSON plan without opening media")
+    check.add_argument("plan", type=Path)
+    check.add_argument("--fps", required=True, help="Source frame rate, such as 24 or 30000/1001")
+    check.add_argument("--frames", required=True, help="Total frames in the source")
     commands.add_parser("doctor", help="Check local editing tools")
     commands.add_parser("demo", help="Generate a nine-second source and build a sample").add_argument("out", type=Path)
     for name, description in (

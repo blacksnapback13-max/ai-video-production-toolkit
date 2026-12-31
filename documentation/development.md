@@ -14,6 +14,22 @@ Run `python3 -m toolkit --help` for the CLI. The interchange contract is a UTF-8
 
 JSON input is limited to 128 KiB and source SRT to 8 MiB. Plans deliberately omit file paths. Match the recording yourself. Another recording may have the same rate and length.
 
+## Validate a plan without media
+
+Run this from the checkout with Python 3.10 or newer. The command reads only the plan and uses the same validation rules as the exporters. It requires no FFmpeg, model, credentials or source recording.
+
+```sh
+python3 -m toolkit validate examples/plan.json --fps 24 --frames 216
+```
+
+```json
+{"valid": true, "fps": "24", "cuts": 3, "total_frames": 144, "duration": "6"}
+```
+
+Supply the source frame count, including frames outside your cuts. Use an integer or fraction from 1 to 120 fps, such as `30000/1001`. The output counts repeats and gives the exact duration in seconds as a string, such as `"1001/500"`. A valid plan exits with status 0 and writes JSON to stdout. A rejected plan exits with status 2 and writes a JSON object with `valid: false` and an `error` message to stderr. Captions are omitted from both responses.
+
+This checks the metadata you supply. Use `inspect` to confirm the actual recording before you render. To test error handling, substitute [this out-of-bounds example](../tests/fixtures/validate/beyond-source.json) for the plan above.
+
 ## Python example
 
 Run this from a checkout after generating the demo.

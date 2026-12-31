@@ -32,3 +32,14 @@ node_modules/
 !examples/source.srt
 plan-*.json
 reviewed*.json
+
+*.MOV
+*.MP4
+*.SRT
+*.WAV
+*.mxf
+*.MXF
+*.mkv
+*.aiff
+*.m4a
+*.webm

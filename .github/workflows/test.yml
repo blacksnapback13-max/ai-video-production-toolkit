@@ -29,11 +29,23 @@ jobs:
           python -m toolkit doctor
           python -m unittest discover -v
           python scripts/check_docs.py
-      - name: Reproduce the caption workflow
+      - name: Reproduce the caption workflow from a ZIP without Git
         run: |
-          python -m toolkit demo demo
-          python -m toolkit from-srt demo/source.mp4 examples/source.srt local/import
-          python -m toolkit build demo/source.mp4 local/import/plan-001.json local/rebuild
+          git archive --prefix=ai-video-production-toolkit-main/ -o "$RUNNER_TEMP/ai-video-production-toolkit-main.zip" HEAD
+          cd "$RUNNER_TEMP"
+          mkdir zip-tools
+          for tool in python3 ffmpeg ffprobe cmp; do
+            ln -s "$(command -v "$tool")" "zip-tools/$tool"
+          done
+          export PATH="$RUNNER_TEMP/zip-tools"
+          python3 -m zipfile -e "ai-video-production-toolkit-main.zip" "First edit"
+          cd "First edit/ai-video-production-toolkit-main"
+          python3 scripts/check_docs.py
+          python3 -m toolkit doctor
+          python3 -m toolkit demo demo
+          test -s demo/review.html
+          python3 -m toolkit from-srt demo/source.mp4 examples/source.srt local/import
+          python3 -m toolkit build demo/source.mp4 local/import/plan-001.json local/rebuild
           cmp demo/plan.json local/rebuild/plan.json
           cmp demo/reel.srt local/rebuild/reel.srt
           cmp demo/timeline.fcpxml local/rebuild/timeline.fcpxml

@@ -14,7 +14,7 @@ Remove the middle shot from a six-second edit. The last caption should move with
 
 ## Export the revised edit locally
 
-Use the [v0.2.0 ZIP](https://github.com/blacksnapback13-max/ai-video-production-toolkit/archive/refs/tags/v0.2.0.zip) or a Git checkout. Follow the [installation guide](../INSTALLATION.md#quick-start) through the demo command. From the repository root, check that `demo/source.mp4` exists. Create a `local` folder if needed and move the downloaded plan into it. Use a fresh output folder for each build.
+Follow the [ZIP or Git instructions](../INSTALLATION.md#quick-start) through the demo command. Stay in the folder containing `toolkit` and `examples` and check that `demo/source.mp4` exists. Create a `local` folder if needed and move the downloaded plan into it. Use a fresh output folder for each build.
 
 ```sh
 python3 -m toolkit validate local/reviewed.json --fps 24 --frames 216

@@ -2,13 +2,14 @@
 
 Remove the middle shot from a six-second edit. The last caption should move with the last shot. You can try the first step in your browser using the sample footage.
 
-[Watch the walkthrough (MP4, 14 seconds)](https://github.com/blacksnapback13-max/ai-video-production-toolkit/releases/download/v0.2.0/first-edit.mp4) or try the steps below.
+Watch the 14-second walkthrough on [mobile](https://github.com/blacksnapback13-max/ai-video-production-toolkit/releases/download/v0.2.0/first-edit-mobile.mp4) or [desktop](https://github.com/blacksnapback13-max/ai-video-production-toolkit/releases/download/v0.2.0/first-edit.mp4). Both videos are silent.
 
 ## Try the edit
 
 1. Open the [browser demo](https://blacksnapback13-max.github.io/ai-video-production-toolkit/). Start with all three cuts selected.
 2. Uncheck only the second cut. The sequence should shrink from **144 frames to 108 frames**, or **4.5 seconds** at 24 fps.
-3. Download the JSON plan as `reviewed.json` and the retimed captions as `reviewed.srt`. The local build only needs the plan. You can compare the two SRT files afterwards if you kept the text unchanged.
+3. Select **Captions** to save `reviewed.srt`. The second cue should run from `00:00:02,000` to `00:00:04,500`.
+4. To render the edit locally, select **Download plan** and save `reviewed.json`. The local build only needs the plan.
 
 [Share first-run feedback](https://github.com/blacksnapback13-max/ai-video-production-toolkit/issues/new?template=first-run.yml) if a step felt unclear or you have a suggestion. One sentence about your own experience is enough. GitHub issues are public. Leave out personal details, files and logs.
 

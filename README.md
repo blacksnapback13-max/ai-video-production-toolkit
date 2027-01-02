@@ -12,7 +12,7 @@ Run everything locally. Start with an existing SRT file, mark frames by hand or 
 
 **[Try the six-second edit in your browser →](https://blacksnapback13-max.github.io/ai-video-production-toolkit/)** Uncheck shot 02. The last caption moves to 2.00 seconds and the sequence shrinks from 144 to **108 frames**. Download the updated plan or SRT. The sample runs without installing software or uploading a file.
 
-[Watch the 14-second edit (MP4)](https://github.com/blacksnapback13-max/ai-video-production-toolkit/releases/download/v0.2.0/first-edit.mp4) · [Build the revised video locally](documentation/first-run.md) · [Tell us where you got stuck](https://github.com/blacksnapback13-max/ai-video-production-toolkit/issues/new?template=first-run.yml)
+14-second walkthrough (MP4) · [Phone](https://github.com/blacksnapback13-max/ai-video-production-toolkit/releases/download/v0.2.0/first-edit-mobile.mp4) · [Desktop](https://github.com/blacksnapback13-max/ai-video-production-toolkit/releases/download/v0.2.0/first-edit.mp4) · [Build the revised video locally](documentation/first-run.md) · [Tell us where you got stuck](https://github.com/blacksnapback13-max/ai-video-production-toolkit/issues/new?template=first-run.yml)
 
 **[Trim your own SRT to a clip](https://blacksnapback13-max.github.io/ai-video-production-toolkit/trim-srt.html)** Open a numbered UTF-8 subtitle file or paste its text. Set two times and download captions for that range, starting the clip clock at zero. Everything runs in your tab. The tool accepts up to 1 MiB and 10,000 captions.
 
